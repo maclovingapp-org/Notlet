@@ -1,0 +1,160 @@
+# Source of truth for Notlet.xcodeproj. Regenerate with `xcodegen` after editing this file.
+# All code folders are Xcode folder-synchronized groups, so adding files never needs a regenerate.
+name: Notlet
+options:
+  bundleIdPrefix: com.macloving
+  deploymentTarget:
+    macOS: "26.0"
+  xcodeVersion: "26.0"
+  createIntermediateGroups: true
+  groupOrdering:
+    - order: [Notlet, Shared, NotletWidget, NotletTests, NotletUITests, Config, Scripts]
+configFiles:
+  Debug: Config/Debug.xcconfig
+  Release: Config/Release.xcconfig
+settings:
+  base:
+    DEVELOPMENT_ASSET_PATHS: ""
+packages:
+  # Sparkle updates and the shared About window for apps shipped through macloving.app.
+  MaclovingKit:
+    url: https://github.com/maclovingapp-org/macloving-kit
+    from: 1.0.0
+attributes:
+  LastSwiftUpdateCheck: "2600"
+  LastUpgradeCheck: "2600"
+
+aggregateTargets:
+  Versioning:
+    buildScripts:
+      - name: Compute version from VERSION file
+        script: '"$SRCROOT/Scripts/compute_version.sh"'
+        inputFiles:
+          - $(SRCROOT)/VERSION
+          - $(SRCROOT)/CHANGELOG.md
+        outputFiles:
+          - $(BUILD_DIR)/NotletVersion-$(CONFIGURATION).env
+        basedOnDependencyAnalysis: false
+        showEnvVars: false
+
+targets:
+  Notlet:
+    type: application
+    platform: macOS
+    sources:
+      - path: Notlet
+        type: syncedFolder
+      - path: Shared
+        type: syncedFolder
+    dependencies:
+      - target: Versioning
+      - target: NotletWidget
+        embed: true
+        codeSign: true
+      - package: MaclovingKit
+    settings:
+      base:
+        PRODUCT_NAME: Notlet
+        PRODUCT_BUNDLE_IDENTIFIER: $(NOTLET_APP_BUNDLE_ID)
+        INFOPLIST_FILE: Notlet/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Notlet/Resources/Notlet$(NOTLET_ENTITLEMENTS_SUFFIX).entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: NO
+        COMBINE_HIDPI_IMAGES: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) NOTLET_APP"
+    postBuildScripts:
+      - name: Stamp version into Info.plist
+        script: '"$SRCROOT/Scripts/stamp_version.sh"'
+        inputFiles:
+          - $(BUILD_DIR)/NotletVersion-$(CONFIGURATION).env
+          - $(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)
+        basedOnDependencyAnalysis: false
+      - name: Strip Intel slices from embedded frameworks
+        script: '"$SRCROOT/Scripts/thin_frameworks.sh"'
+        basedOnDependencyAnalysis: false
+
+  NotletWidget:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: NotletWidget
+        type: syncedFolder
+      - path: Shared
+        type: syncedFolder
+    dependencies:
+      - target: Versioning
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    settings:
+      base:
+        PRODUCT_NAME: NotletWidget
+        PRODUCT_BUNDLE_IDENTIFIER: $(NOTLET_APP_BUNDLE_ID).Widget
+        INFOPLIST_FILE: NotletWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: NotletWidget/NotletWidget$(NOTLET_ENTITLEMENTS_SUFFIX).entitlements
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"
+        SKIP_INSTALL: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) NOTLET_WIDGET"
+    postBuildScripts:
+      - name: Stamp version into Info.plist
+        script: '"$SRCROOT/Scripts/stamp_version.sh"'
+        inputFiles:
+          - $(BUILD_DIR)/NotletVersion-$(CONFIGURATION).env
+          - $(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)
+        basedOnDependencyAnalysis: false
+
+  NotletTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: NotletTests
+        type: syncedFolder
+    dependencies:
+      - target: Notlet
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(NOTLET_APP_BUNDLE_ID).Tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Notlet.app/Contents/MacOS/Notlet"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        CODE_SIGN_ENTITLEMENTS: ""
+        ENABLE_HARDENED_RUNTIME: NO
+
+  NotletUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: NotletUITests
+        type: syncedFolder
+    dependencies:
+      - target: Notlet
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(NOTLET_APP_BUNDLE_ID).UITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Notlet
+        CODE_SIGN_ENTITLEMENTS: ""
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+
+schemes:
+  Notlet:
+    build:
+      targets:
+        Notlet: all
+        NotletTests: [test]
+        NotletUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - name: NotletTests
+        - name: NotletUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

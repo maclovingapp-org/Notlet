@@ -1,0 +1,77 @@
+// Notlet shared build settings. Do not put personal values here — use Config/Local.xcconfig (git-ignored).
+
+NOTLET_BUNDLE_PREFIX = com.macloving
+
+// Optional, git-ignored overrides: DEVELOPMENT_TEAM, NOTLET_ICLOUD_SETTING, NOTLET_BUNDLE_PREFIX.
+#include? "Local.xcconfig"
+
+// ---- Signing modes ----------------------------------------------------------------------------
+// Three modes, chosen by Config/Local.xcconfig:
+//   ad hoc    no DEVELOPMENT_TEAM          signs to run locally; sync, widget data off
+//   personal  team (the Debug default)     your Apple Development certificate (free Personal Team
+//                                          works); widget on, iCloud off.
+//   team      team + NOTLET_ICLOUD_SETTING = YES (paid program; Release.xcconfig always sets it)
+//                                          everything, including iCloud sync. macloving.app releases
+//                                          build this way (Developer ID instead of Development).
+// A stable certificate also means macOS remembers what you allowed (e.g. Notes automation) across
+// updates — ad hoc builds look like a new app every time.
+NOTLET_HAS_TEAM_NONE = NO
+NOTLET_HAS_TEAM = $(NOTLET_HAS_TEAM_$(DEVELOPMENT_TEAM:default=NONE):default=YES)
+
+NOTLET_ICLOUD_YES = $(NOTLET_ICLOUD_SETTING:default=NO)
+NOTLET_ICLOUD_NO = NO
+NOTLET_ICLOUD = $(NOTLET_ICLOUD_$(NOTLET_HAS_TEAM))
+
+NOTLET_SIGNING_MODE_NO_NO = adhoc
+NOTLET_SIGNING_MODE_YES_NO = personal
+NOTLET_SIGNING_MODE_YES_YES = team
+NOTLET_SIGNING_MODE = $(NOTLET_SIGNING_MODE_$(NOTLET_HAS_TEAM)_$(NOTLET_ICLOUD))
+
+NOTLET_ENTITLEMENTS_SUFFIX_adhoc = -Local
+NOTLET_ENTITLEMENTS_SUFFIX_personal = -Personal
+NOTLET_ENTITLEMENTS_SUFFIX_team =
+NOTLET_ENTITLEMENTS_SUFFIX = $(NOTLET_ENTITLEMENTS_SUFFIX_$(NOTLET_SIGNING_MODE))
+
+NOTLET_SIGN_IDENTITY_YES = Apple Development
+NOTLET_SIGN_IDENTITY_NO = -
+CODE_SIGN_IDENTITY = $(NOTLET_SIGN_IDENTITY_$(NOTLET_HAS_TEAM))
+// Personal mode needs no provisioning profile (no restricted entitlements), so it signs manually
+// and builds offline; team mode lets Xcode manage the iCloud-enabled profile.
+NOTLET_SIGN_STYLE_adhoc = Automatic
+NOTLET_SIGN_STYLE_personal = Manual
+NOTLET_SIGN_STYLE_team = Automatic
+CODE_SIGN_STYLE = $(NOTLET_SIGN_STYLE_$(NOTLET_SIGNING_MODE))
+
+NOTLET_APP_BUNDLE_ID = $(NOTLET_BUNDLE_PREFIX).Notlet
+// Team-prefixed App Group: on macOS it needs no provisioning and never triggers the
+// "access data from other apps" prompt for apps signed by that team.
+NOTLET_APP_GROUP_YES = $(DEVELOPMENT_TEAM).$(NOTLET_APP_BUNDLE_ID)
+NOTLET_APP_GROUP_NO = group.$(NOTLET_APP_BUNDLE_ID)
+NOTLET_APP_GROUP = $(NOTLET_APP_GROUP_$(NOTLET_HAS_TEAM))
+NOTLET_ICLOUD_CONTAINER = iCloud.$(NOTLET_APP_BUNDLE_ID)
+
+// ---- Platform ---------------------------------------------------------------------------------
+MACOSX_DEPLOYMENT_TARGET = 26.0
+// Apple silicon only. Scripts/thin_frameworks.sh strips Intel slices from Universal package frameworks.
+ARCHS = arm64
+SDKROOT = macosx
+SWIFT_VERSION = 6.0
+SWIFT_STRICT_CONCURRENCY = complete
+SWIFT_APPROACHABLE_CONCURRENCY = YES
+SWIFT_UPCOMING_FEATURE_EXISTENTIAL_ANY = YES
+ENABLE_HARDENED_RUNTIME = YES
+ENABLE_APP_SANDBOX = YES
+ENABLE_USER_SELECTED_FILES = readwrite
+ENABLE_DEBUG_DYLIB = NO
+ENABLE_USER_SCRIPT_SANDBOXING = NO
+DEAD_CODE_STRIPPING = YES
+LOCALIZATION_PREFERS_STRING_CATALOGS = YES
+SWIFT_EMIT_LOC_STRINGS = YES
+STRING_CATALOG_GENERATE_SYMBOLS = NO
+ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO
+GENERATE_INFOPLIST_FILE = NO
+// Placeholders: Scripts/compute_version.sh stamps the real values. The Macloving release script overrides
+// both on the command line, and any value other than these placeholders (build 1 included) is used as given.
+CURRENT_PROJECT_VERSION = 0
+MARKETING_VERSION = 0.0.0
+CLANG_ENABLE_OBJC_ARC = YES

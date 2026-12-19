@@ -1,0 +1,10 @@
+.DS_Store
+build/
+DerivedData/
+dist/
+*.xcuserstate
+xcuserdata/
+Config/Local.xcconfig
+*.xcresult
+.build/
+graphify-out/

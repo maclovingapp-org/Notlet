@@ -1,0 +1,342 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        }
+      },
+      "comment": "Bundle display name"
+    },
+    "CFBundleName": {
+      "extractionState": "manual",
+      "localizations": {
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet"
+          }
+        }
+      },
+      "comment": "Bundle name"
+    },
+    "NSAppleEventsUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet выкарыстоўвае гэта, толькі калі вы ўключыце «Адпраўляць імгненна» для Нататак, каб ствараць новую нататку ў праграме «Нататкі» без меню «Абагуліць». Notlet ніколі не чытае, не змяняе і не выдаляе вашы існуючыя нататкі."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet verwendet dies nur, wenn du „Sofort senden“ für Notizen aktivierst, damit es ohne Teilen-Menü eine neue Notiz in der App „Notizen“ für dich erstellen kann. Notlet liest, ändert oder löscht niemals deine vorhandenen Notizen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet solo lo usa cuando activas “Enviar al instante” para Notas, para poder crear una nota nueva en la app Notas sin mostrar el menú Compartir. Notlet nunca lee, cambia ni elimina tus notas existentes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet ne l’utilise que si vous activez « Envoyer instantanément » pour Apple Notes, afin de créer une nouvelle note dans l’app Notes sans afficher la feuille de partage. Notlet ne lit, ne modifie et ne supprime jamais vos notes existantes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet lo usa solo quando attivi “Invia subito” per Apple Notes, così può creare una nuova nota nell’app Note senza mostrare il menu Condividi. Notlet non legge, modifica né elimina mai le tue note esistenti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notletがこれを使用するのは、Appleのメモの「すぐに送信」をオンにした場合だけです。これにより、共有シートを表示せずにメモAppで新しいメモを作成できます。Notletが既存のメモを読み取ったり、変更したり、削除したりすることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet은 Apple 메모의 ‘즉시 보내기’를 켠 경우에만 이 권한을 사용하여, 공유 시트를 표시하지 않고 메모 앱에 새로운 메모를 생성합니다. Notlet은 기존 메모를 읽거나 변경하거나 삭제하지 않습니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet używa tego tylko wtedy, gdy włączysz „Wysyłaj natychmiast” dla Notatek, aby móc utworzyć nową notatkę w aplikacji Notatki bez pokazywania arkusza udostępniania. Notlet nigdy nie odczytuje, nie zmienia ani nie usuwa Twoich istniejących notatek."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Notlet usa isso apenas quando você ativa “Enviar instantaneamente” para o Notas, para poder criar uma nova nota no app Notas sem mostrar o menu Compartilhar. O Notlet nunca lê, altera nem apaga as suas notas existentes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet использует это, только если для Заметок включён параметр «Отправлять мгновенно»: так он может создать новую заметку в приложении «Заметки», не показывая меню «Поделиться». Notlet никогда не читает, не изменяет и не удаляет ваши существующие заметки."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet використовує це, лише якщо для Нотаток увімкнено параметр «Надсилати миттєво»: так він може створити нову нотатку в програмі «Нотатки», не показуючи меню «Поширити». Notlet ніколи не читає, не змінює й не видаляє ваші наявні нотатки."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有在你为备忘录开启“即时发送”时，Notlet 才会使用此权限，以便无需显示共享菜单即可在备忘录 App 中为你创建新备忘录。Notlet 绝不会读取、更改或删除你现有的备忘录。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlet uses this only when you turn on “Send instantly” for Apple Notes, so it can create a new note in the Notes app for you without showing the share sheet. Notlet never reads, changes or deletes your existing notes."
+          }
+        }
+      },
+      "comment": "Privacy - AppleEvents Sending Usage Description"
+    },
+    "NSHumanReadableCopyright": {
+      "extractionState": "manual",
+      "localizations": {
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зроблена з клопатам. Без сачэння, без аналітыкі."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Sorgfalt gemacht. Kein Tracking, keine Analysen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hecho con cariño. Sin rastreo ni analíticas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fait avec soin. Aucun suivi, aucune analyse."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fatto con cura. Nessun tracciamento, nessuna analisi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "心を込めて作りました。トラッキングも分析もありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정성껏 만들었습니다. 추적도, 분석도 없습니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrobione z troską. Bez śledzenia, bez analityki."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feito com carinho. Sem rastreamento, sem análises."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сделано с заботой. Без слежки и аналитики."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зроблено з турботою. Без стеження та аналітики."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用心打造。无跟踪，无分析。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made with care. No tracking, no analytics."
+          }
+        }
+      },
+      "comment": "Copyright (human-readable)"
+    }
+  },
+  "version": "1.0"
+}

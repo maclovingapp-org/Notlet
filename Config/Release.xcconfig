@@ -1,0 +1,11 @@
+#include "Base.xcconfig"
+SWIFT_OPTIMIZATION_LEVEL = -O
+SWIFT_COMPILATION_MODE = wholemodule
+DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
+SWIFT_TREAT_WARNINGS_AS_ERRORS = YES
+GCC_TREAT_WARNINGS_AS_ERRORS = YES
+ENABLE_NS_ASSERTIONS = NO
+VALIDATE_PRODUCT = YES
+
+// Macloving releases include iCloud sync. Overrides Local.xcconfig; Debug builds still follow it.
+NOTLET_ICLOUD_SETTING = YES

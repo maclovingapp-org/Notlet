@@ -1,0 +1,13 @@
+// Copy to Config/Local.xcconfig (git-ignored) and fill in.
+//
+// Your Team ID is in Xcode ▸ Settings ▸ Accounts (or `security find-identity -v -p codesigning`
+// shows the certificate; the team ID is on developer.apple.com ▸ Membership).
+
+DEVELOPMENT_TEAM = YOURTEAMID
+
+// Release builds always include iCloud sync. Debug builds leave it off unless you uncomment this line
+// (needs a paid Apple Developer Program team; see README ▸ iCloud sync).
+// NOTLET_ICLOUD_SETTING = YES
+
+// Optional: change the bundle-ID prefix (the iCloud container becomes iCloud.<prefix>.Notlet).
+// NOTLET_BUNDLE_PREFIX = com.yourname

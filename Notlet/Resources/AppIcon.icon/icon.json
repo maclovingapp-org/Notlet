@@ -1,0 +1,86 @@
+{
+  "fill": {
+    "linear-gradient": [
+      "extended-srgb:0.96471,0.93333,0.88627,1.00000",
+      "extended-srgb:0.92941,0.88627,0.82353,1.00000"
+    ],
+    "orientation": {
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "stop": {
+        "x": 0.5,
+        "y": 1
+      }
+    }
+  },
+  "groups": [
+    {
+      "name": "Dots",
+      "layers": [
+        {
+          "name": "Dots",
+          "image-name": "Dots.svg",
+          "glass": false
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "specular": true
+    },
+    {
+      "name": "Note",
+      "layers": [
+        {
+          "name": "Lines",
+          "image-name": "Lines.svg",
+          "glass": false
+        },
+        {
+          "name": "Header",
+          "image-name": "Header.svg",
+          "glass": false
+        },
+        {
+          "name": "Card",
+          "image-name": "Card.svg",
+          "glass": false,
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "extended-srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.3
+      },
+      "specular": true
+    },
+    {
+      "name": "Sheets",
+      "layers": [
+        {
+          "name": "Sheets",
+          "image-name": "Sheets.svg",
+          "glass": false
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.6
+      },
+      "specular": false
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

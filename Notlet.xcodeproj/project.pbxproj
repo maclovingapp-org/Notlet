@@ -1,0 +1,891 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		18C0394C6A1923DC16110ED8 /* Versioning */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 37DEBB18A22AF974F7C14E9D /* Build configuration list for PBXAggregateTarget "Versioning" */;
+			buildPhases = (
+				C7E3461992AC6C8C3DEEFE91 /* Compute version from VERSION file */,
+			);
+			dependencies = (
+			);
+			name = Versioning;
+			packageProductDependencies = (
+			);
+			productName = Versioning;
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		09DBA3A7A80A69C2197BCD2F /* MaclovingKit in Frameworks */ = {isa = PBXBuildFile; productRef = E240AACDE4447A1F8680DFEA /* MaclovingKit */; };
+		1B35D09DF19278EDE981DC88 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 29BA9CFD8C8CBC08A77D1172 /* WidgetKit.framework */; };
+		4EF4F82F18EF6514BBE8EF66 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A17353B555D93C012D8FE85 /* SwiftUI.framework */; };
+		6EDF29AD4F17375FD960A94C /* NotletWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7E67C32D323B4DB249E6C076 /* NotletWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4009BE057C2B1F4B67F045E9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2FA780C1FA065E7CF760403E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E72C005BA11A88B4E7762AE8;
+			remoteInfo = NotletWidget;
+		};
+		8754CB576022D2A3DFF2F337 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2FA780C1FA065E7CF760403E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 00193B3CF0D388280538FDBF;
+			remoteInfo = Notlet;
+		};
+		9F2C76ED31CFBEB2A5F822FB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2FA780C1FA065E7CF760403E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 00193B3CF0D388280538FDBF;
+			remoteInfo = Notlet;
+		};
+		CEEB856F56AB4FCC2E3BF10C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2FA780C1FA065E7CF760403E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 18C0394C6A1923DC16110ED8;
+			remoteInfo = Versioning;
+		};
+		D8E3B2ED97F8BB1FE373C47F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2FA780C1FA065E7CF760403E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 18C0394C6A1923DC16110ED8;
+			remoteInfo = Versioning;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1E1B2B0DFB05B1C46FC47F33 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6EDF29AD4F17375FD960A94C /* NotletWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1A17353B555D93C012D8FE85 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		29BA9CFD8C8CBC08A77D1172 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		39147D90F2CBF6EF39FC7DB8 /* Notlet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Notlet.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E300FF1DEFF7DC6C5E39964 /* NotletUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NotletUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		615F4B1383B011323A7F0524 /* NotletTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NotletTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6FBFD0F1FC913A4244143930 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		7E67C32D323B4DB249E6C076 /* NotletWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotletWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F5FD5A5458AF2E5872B403E3 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		21A0DD464222C82272AF9DD9 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 00193B3CF0D388280538FDBF /* Notlet */;
+		};
+		FD60D69212BCC27871D67485 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = E72C005BA11A88B4E7762AE8 /* NotletWidget */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		10FAAC29CC6FD4E5ABD5630E /* NotletTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = NotletTests;
+			sourceTree = "<group>";
+		};
+		3D597FFB74614FF5E9595E7C /* NotletWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				FD60D69212BCC27871D67485 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = NotletWidget;
+			sourceTree = "<group>";
+		};
+		A3611A677EFC2E898DB8A6A3 /* Notlet */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				21A0DD464222C82272AF9DD9 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = Notlet;
+			sourceTree = "<group>";
+		};
+		BD7670688878330E9A874D6C /* NotletUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = NotletUITests;
+			sourceTree = "<group>";
+		};
+		F1F4C7C7C292D245080749A2 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C9E170E1C9AC0AB3F7A45560 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B35D09DF19278EDE981DC88 /* WidgetKit.framework in Frameworks */,
+				4EF4F82F18EF6514BBE8EF66 /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D5553DA43D4A15132A2F1ABB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				09DBA3A7A80A69C2197BCD2F /* MaclovingKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		10B60E17D1C2DBE99A0F6A8F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1A17353B555D93C012D8FE85 /* SwiftUI.framework */,
+				29BA9CFD8C8CBC08A77D1172 /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		7763650BAF44A24DE2CB94B1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				39147D90F2CBF6EF39FC7DB8 /* Notlet.app */,
+				615F4B1383B011323A7F0524 /* NotletTests.xctest */,
+				5E300FF1DEFF7DC6C5E39964 /* NotletUITests.xctest */,
+				7E67C32D323B4DB249E6C076 /* NotletWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		842397B9FE7EA110425A4534 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				F5FD5A5458AF2E5872B403E3 /* Debug.xcconfig */,
+				6FBFD0F1FC913A4244143930 /* Release.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		FFFACB3370555161D6B63298 = {
+			isa = PBXGroup;
+			children = (
+				A3611A677EFC2E898DB8A6A3 /* Notlet */,
+				F1F4C7C7C292D245080749A2 /* Shared */,
+				3D597FFB74614FF5E9595E7C /* NotletWidget */,
+				10FAAC29CC6FD4E5ABD5630E /* NotletTests */,
+				BD7670688878330E9A874D6C /* NotletUITests */,
+				842397B9FE7EA110425A4534 /* Config */,
+				10B60E17D1C2DBE99A0F6A8F /* Frameworks */,
+				7763650BAF44A24DE2CB94B1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		00193B3CF0D388280538FDBF /* Notlet */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AD3EA02FF9718BF1D6D142B0 /* Build configuration list for PBXNativeTarget "Notlet" */;
+			buildPhases = (
+				ECEAB7DF1E03B214B5246BD7 /* Sources */,
+				C359AB472CDE07108EE12E03 /* Resources */,
+				D5553DA43D4A15132A2F1ABB /* Frameworks */,
+				1E1B2B0DFB05B1C46FC47F33 /* Embed Foundation Extensions */,
+				8702E3A433620B0C55691640 /* Stamp version into Info.plist */,
+				1196A0638C3699C5D8C2DD30 /* Strip Intel slices from embedded frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2A9D4FF6B8A29FE0D5536EE9 /* PBXTargetDependency */,
+				408D038A0559A6C41512D98D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A3611A677EFC2E898DB8A6A3 /* Notlet */,
+				F1F4C7C7C292D245080749A2 /* Shared */,
+			);
+			name = Notlet;
+			packageProductDependencies = (
+				E240AACDE4447A1F8680DFEA /* MaclovingKit */,
+			);
+			productName = Notlet;
+			productReference = 39147D90F2CBF6EF39FC7DB8 /* Notlet.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8499FA35B6BC419057BDD618 /* NotletUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 774F69536A603105B0E7BE45 /* Build configuration list for PBXNativeTarget "NotletUITests" */;
+			buildPhases = (
+				AB48EEA12A1742C2A5D393A3 /* Sources */,
+				096FFC0EC5010EE840E3AEC1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3B3D3CEBE9196F47836AB0A4 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				BD7670688878330E9A874D6C /* NotletUITests */,
+			);
+			name = NotletUITests;
+			packageProductDependencies = (
+			);
+			productName = NotletUITests;
+			productReference = 5E300FF1DEFF7DC6C5E39964 /* NotletUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		9CDDD42548CB3D231977CADF /* NotletTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9CFFD1E9AA0B4B2DBB5FC51D /* Build configuration list for PBXNativeTarget "NotletTests" */;
+			buildPhases = (
+				A0BEF5E4C94EAAF76D65CD8F /* Sources */,
+				1CEEAEE891A9CF40641BDE9E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				71D5D78DD319AF149D751D1F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				10FAAC29CC6FD4E5ABD5630E /* NotletTests */,
+			);
+			name = NotletTests;
+			packageProductDependencies = (
+			);
+			productName = NotletTests;
+			productReference = 615F4B1383B011323A7F0524 /* NotletTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E72C005BA11A88B4E7762AE8 /* NotletWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 94EFAF68D2DD8D0C53C3DCF3 /* Build configuration list for PBXNativeTarget "NotletWidget" */;
+			buildPhases = (
+				A0AFD20624CE7ADAA53FE6B0 /* Sources */,
+				51F1259684A58B9E237CDE83 /* Resources */,
+				C9E170E1C9AC0AB3F7A45560 /* Frameworks */,
+				9021E4E9FF6EBCCE1DED3D63 /* Stamp version into Info.plist */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				03E759F9D285B0F464649A7E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3D597FFB74614FF5E9595E7C /* NotletWidget */,
+				F1F4C7C7C292D245080749A2 /* Shared */,
+			);
+			name = NotletWidget;
+			packageProductDependencies = (
+			);
+			productName = NotletWidget;
+			productReference = 7E67C32D323B4DB249E6C076 /* NotletWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2FA780C1FA065E7CF760403E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					00193B3CF0D388280538FDBF = {
+						ProvisioningStyle = "$(NOTLET_SIGN_STYLE_$(NOTLET_SIGNING_MODE))";
+					};
+					18C0394C6A1923DC16110ED8 = {
+						ProvisioningStyle = "$(NOTLET_SIGN_STYLE_$(NOTLET_SIGNING_MODE))";
+					};
+					8499FA35B6BC419057BDD618 = {
+						ProvisioningStyle = "$(NOTLET_SIGN_STYLE_$(NOTLET_SIGNING_MODE))";
+						TestTargetID = 00193B3CF0D388280538FDBF;
+					};
+					9CDDD42548CB3D231977CADF = {
+						ProvisioningStyle = "$(NOTLET_SIGN_STYLE_$(NOTLET_SIGNING_MODE))";
+					};
+					E72C005BA11A88B4E7762AE8 = {
+						ProvisioningStyle = "$(NOTLET_SIGN_STYLE_$(NOTLET_SIGNING_MODE))";
+					};
+				};
+			};
+			buildConfigurationList = C477207CD27A0FEB2880F7D6 /* Build configuration list for PBXProject "Notlet" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = FFFACB3370555161D6B63298;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				99FB8315595A37DC86DF7D2C /* XCRemoteSwiftPackageReference "MaclovingKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7763650BAF44A24DE2CB94B1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				00193B3CF0D388280538FDBF /* Notlet */,
+				E72C005BA11A88B4E7762AE8 /* NotletWidget */,
+				9CDDD42548CB3D231977CADF /* NotletTests */,
+				8499FA35B6BC419057BDD618 /* NotletUITests */,
+				18C0394C6A1923DC16110ED8 /* Versioning */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		096FFC0EC5010EE840E3AEC1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1CEEAEE891A9CF40641BDE9E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		51F1259684A58B9E237CDE83 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C359AB472CDE07108EE12E03 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		1196A0638C3699C5D8C2DD30 /* Strip Intel slices from embedded frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Strip Intel slices from embedded frameworks";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/Scripts/thin_frameworks.sh\"";
+		};
+		8702E3A433620B0C55691640 /* Stamp version into Info.plist */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(BUILD_DIR)/NotletVersion-$(CONFIGURATION).env",
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Stamp version into Info.plist";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/Scripts/stamp_version.sh\"";
+		};
+		9021E4E9FF6EBCCE1DED3D63 /* Stamp version into Info.plist */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(BUILD_DIR)/NotletVersion-$(CONFIGURATION).env",
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Stamp version into Info.plist";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/Scripts/stamp_version.sh\"";
+		};
+		C7E3461992AC6C8C3DEEFE91 /* Compute version from VERSION file */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/VERSION",
+				"$(SRCROOT)/CHANGELOG.md",
+			);
+			name = "Compute version from VERSION file";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(BUILD_DIR)/NotletVersion-$(CONFIGURATION).env",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/Scripts/compute_version.sh\"";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A0AFD20624CE7ADAA53FE6B0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0BEF5E4C94EAAF76D65CD8F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB48EEA12A1742C2A5D393A3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ECEAB7DF1E03B214B5246BD7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		03E759F9D285B0F464649A7E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 18C0394C6A1923DC16110ED8 /* Versioning */;
+			targetProxy = CEEB856F56AB4FCC2E3BF10C /* PBXContainerItemProxy */;
+		};
+		2A9D4FF6B8A29FE0D5536EE9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 18C0394C6A1923DC16110ED8 /* Versioning */;
+			targetProxy = D8E3B2ED97F8BB1FE373C47F /* PBXContainerItemProxy */;
+		};
+		3B3D3CEBE9196F47836AB0A4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 00193B3CF0D388280538FDBF /* Notlet */;
+			targetProxy = 9F2C76ED31CFBEB2A5F822FB /* PBXContainerItemProxy */;
+		};
+		408D038A0559A6C41512D98D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E72C005BA11A88B4E7762AE8 /* NotletWidget */;
+			targetProxy = 4009BE057C2B1F4B67F045E9 /* PBXContainerItemProxy */;
+		};
+		71D5D78DD319AF149D751D1F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 00193B3CF0D388280538FDBF /* Notlet */;
+			targetProxy = 8754CB576022D2A3DFF2F337 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00CFCA63DE50BF9292151BD2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F5FD5A5458AF2E5872B403E3 /* Debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		01A449E0445BF936327FE08C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_ENTITLEMENTS = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(NOTLET_APP_BUNDLE_ID).Tests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Notlet.app/Contents/MacOS/Notlet";
+			};
+			name = Release;
+		};
+		2B1B0F39F042F5C076B468B7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = "Notlet/Resources/Notlet$(NOTLET_ENTITLEMENTS_SUFFIX).entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Notlet/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(NOTLET_APP_BUNDLE_ID)";
+				PRODUCT_NAME = Notlet;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) NOTLET_APP";
+			};
+			name = Release;
+		};
+		519A555A4DADE0A7155ACCA2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "NotletWidget/NotletWidget$(NOTLET_ENTITLEMENTS_SUFFIX).entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = NotletWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(NOTLET_APP_BUNDLE_ID).Widget";
+				PRODUCT_NAME = NotletWidget;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) NOTLET_WIDGET";
+			};
+			name = Debug;
+		};
+		59547C1BEEAF3DD16D853A9A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6FBFD0F1FC913A4244143930 /* Release.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		5A335BEA543CFDF22AF1680B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "NotletWidget/NotletWidget$(NOTLET_ENTITLEMENTS_SUFFIX).entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = NotletWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(NOTLET_APP_BUNDLE_ID).Widget";
+				PRODUCT_NAME = NotletWidget;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) NOTLET_WIDGET";
+			};
+			name = Release;
+		};
+		65319EF5CBDA281946C886C0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_ENTITLEMENTS = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(NOTLET_APP_BUNDLE_ID).UITests";
+				TEST_TARGET_NAME = Notlet;
+			};
+			name = Debug;
+		};
+		7363B233FC09421336EA67C7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = "Notlet/Resources/Notlet$(NOTLET_ENTITLEMENTS_SUFFIX).entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Notlet/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(NOTLET_APP_BUNDLE_ID)";
+				PRODUCT_NAME = Notlet;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) NOTLET_APP";
+			};
+			name = Debug;
+		};
+		A105CA0EEA19E57FC83CF292 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_ENTITLEMENTS = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(NOTLET_APP_BUNDLE_ID).UITests";
+				TEST_TARGET_NAME = Notlet;
+			};
+			name = Release;
+		};
+		B3E5A4F7DCD05AB72408F33C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_ENTITLEMENTS = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(NOTLET_APP_BUNDLE_ID).Tests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Notlet.app/Contents/MacOS/Notlet";
+			};
+			name = Debug;
+		};
+		C6B7B866EC06BF8432FFB610 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		CE99D601DA1482D73F6AB664 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		37DEBB18A22AF974F7C14E9D /* Build configuration list for PBXAggregateTarget "Versioning" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C6B7B866EC06BF8432FFB610 /* Debug */,
+				CE99D601DA1482D73F6AB664 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		774F69536A603105B0E7BE45 /* Build configuration list for PBXNativeTarget "NotletUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				65319EF5CBDA281946C886C0 /* Debug */,
+				A105CA0EEA19E57FC83CF292 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		94EFAF68D2DD8D0C53C3DCF3 /* Build configuration list for PBXNativeTarget "NotletWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				519A555A4DADE0A7155ACCA2 /* Debug */,
+				5A335BEA543CFDF22AF1680B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9CFFD1E9AA0B4B2DBB5FC51D /* Build configuration list for PBXNativeTarget "NotletTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B3E5A4F7DCD05AB72408F33C /* Debug */,
+				01A449E0445BF936327FE08C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AD3EA02FF9718BF1D6D142B0 /* Build configuration list for PBXNativeTarget "Notlet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7363B233FC09421336EA67C7 /* Debug */,
+				2B1B0F39F042F5C076B468B7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C477207CD27A0FEB2880F7D6 /* Build configuration list for PBXProject "Notlet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00CFCA63DE50BF9292151BD2 /* Debug */,
+				59547C1BEEAF3DD16D853A9A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		99FB8315595A37DC86DF7D2C /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E240AACDE4447A1F8680DFEA /* MaclovingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 99FB8315595A37DC86DF7D2C /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			productName = MaclovingKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 2FA780C1FA065E7CF760403E /* Project object */;
+}
