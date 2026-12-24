@@ -107,7 +107,7 @@ enum AttributedMarkdown {
                 lineEnd += 1
             }
             let range = NSRange(location: lineStart, length: lineEnd - lineStart)
-            blocks.append(block(for: text, range: range, source: source, referenceSize: referenceSize))
+            blocks.append(block(for: text, string: ns, range: range, source: source, referenceSize: referenceSize))
             if lineEnd >= length { break }
             // Treat CRLF as one separator.
             if ns.character(at: lineEnd) == 0x0D, lineEnd + 1 < length, ns.character(at: lineEnd + 1) == 0x0A { lineStart = lineEnd + 2 }
@@ -117,8 +117,8 @@ enum AttributedMarkdown {
         return blocks
     }
 
-    private static func block(for text: NSAttributedString, range: NSRange, source: Source, referenceSize: CGFloat) -> MDBlock {
-        let ns = text.string as NSString
+    /// `ns` is the whole text, read once: `text.string` copies the document when it is editable.
+    private static func block(for text: NSAttributedString, string ns: NSString, range: NSRange, source: Source, referenceSize: CGFloat) -> MDBlock {
         guard range.length > 0 else {
             let ps = range.location < text.length ? text.attribute(.paragraphStyle, at: range.location, effectiveRange: nil) as? NSParagraphStyle : nil
             return MDBlock(kind: .paragraph, level: level(for: ps, source: source))

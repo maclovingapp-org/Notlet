@@ -4,6 +4,14 @@ All notable changes to Notlet. The newest version is first. `Scripts/release.sh`
 here for each release; the section for the running version is shown once in the app as
 “What’s New”.
 
+## [1.3.1] - 2026-12-24
+
+- Fixed cases where a recent edit, a synced note or an image could be lost.
+- Typing in very long notes is much smoother.
+- Links to programs now show in Finder instead of opening.
+- Notlet tells you if a note couldn't be saved.
+- Text files over 20 MB are added as links.
+
 ## [1.3.0] - 2026-11-07
 
 - iCloud sync: your dots can now stay up to date across your Macs, through your own private iCloud.

@@ -98,15 +98,21 @@ final class AttachmentStore {
     func fileURL(for id: UUID) -> URL? {
         guard let attachment = store.attachment(id: id) else { return nil }
         let ext = UTType(attachment.utType)?.preferredFilenameExtension ?? "png"
-        let base = attachment.filename.isEmpty ? id.uuidString : (attachment.filename as NSString).deletingPathExtension
         let folder = Self.cacheDirectory.appendingPathComponent(id.uuidString, isDirectory: true)
-        let url = folder.appendingPathComponent("\(base).\(ext)")
+        let url = folder.appendingPathComponent(Self.fileName(for: attachment.filename, ext: ext) ?? "\(id.uuidString).\(ext)")
         if !FileManager.default.fileExists(atPath: url.path) {
             guard let data = attachment.cloudAssetData else { return nil }
             try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             guard (try? data.write(to: url, options: .atomic)) != nil else { return nil }
         }
         return url
+    }
+
+    /// A name for one file inside its folder. Names can contain slashes ("Screenshot 12/24") and
+    /// arrive through iCloud, so they never act as a path. `nil` when there is no name.
+    nonisolated static func fileName(for name: String, ext: String) -> String? {
+        let base = (name.replacingOccurrences(of: "/", with: "-") as NSString).deletingPathExtension
+        return base.isEmpty ? nil : "\(base.prefix(120)).\(ext)"
     }
 
     /// Removes Quick Look copies older than a day; they are recreated on demand. Recent ones stay,
@@ -134,6 +140,10 @@ final class AttachmentStore {
         let pixelSize: CGSize
     }
 
+    /// Pixels in the largest picture Notlet decodes (a 1 GB bitmap). A few KB of PNG can claim far more
+    /// and would use up the Mac's memory every time the note is opened.
+    nonisolated static let maxPixels: CGFloat = 250_000_000
+
     nonisolated static func downsample(_ data: Data, maxPointWidth: CGFloat) -> Thumbnail? {
         guard let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary) else {
             return nil
@@ -143,6 +153,7 @@ final class AttachmentStore {
            let w = props[kCGImagePropertyPixelWidth] as? CGFloat, let h = props[kCGImagePropertyPixelHeight] as? CGFloat {
             pixels = CGSize(width: w, height: h)
         }
+        guard pixels.width * pixels.height <= maxPixels else { return nil }
         let maxPixel = maxPointWidth * 2
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,

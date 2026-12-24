@@ -550,5 +550,6 @@
  "⌘Q quits apps. Choose another shortcut.": "⌘Q 用于退出 App。请另选一个快捷键。",
  "⌘Space opens Spotlight. Choose another shortcut.": "⌘空格 用于打开聚焦。请另选一个快捷键。",
  "⌘Tab switches apps. Choose another shortcut.": "⌘Tab 用于切换 App。请另选一个快捷键。",
- "⌥⌘Space opens a Finder search window. Choose another shortcut.": "⌥⌘空格 用于打开访达搜索窗口。请另选一个快捷键。"
+ "⌥⌘Space opens a Finder search window. Choose another shortcut.": "⌥⌘空格 用于打开访达搜索窗口。请另选一个快捷键。",
+ "Notlet couldn’t save your changes. Check that your Mac has free space.": "Notlet 无法保存你的更改。请检查 Mac 是否有可用空间。"
 }

@@ -16,6 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var memoryPressureSource: (any DispatchSourceMemoryPressure)?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if UnitTestHost.isActive { return }
         #if DEBUG
         if CloudKitSchemaSetup.isRequested { CloudKitSchemaSetup.start(); return }
         #endif

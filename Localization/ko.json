@@ -550,5 +550,6 @@
  "⌘Q quits apps. Choose another shortcut.": "⌘Q는 앱을 종료하는 단축키입니다. 다른 단축키를 선택하십시오.",
  "⌘Space opens Spotlight. Choose another shortcut.": "⌘스페이스는 Spotlight를 여는 단축키입니다. 다른 단축키를 선택하십시오.",
  "⌘Tab switches apps. Choose another shortcut.": "⌘Tab은 앱을 전환하는 단축키입니다. 다른 단축키를 선택하십시오.",
- "⌥⌘Space opens a Finder search window. Choose another shortcut.": "⌥⌘스페이스는 Finder 검색 윈도우를 여는 단축키입니다. 다른 단축키를 선택하십시오."
+ "⌥⌘Space opens a Finder search window. Choose another shortcut.": "⌥⌘스페이스는 Finder 검색 윈도우를 여는 단축키입니다. 다른 단축키를 선택하십시오.",
+ "Notlet couldn’t save your changes. Check that your Mac has free space.": "변경 사항을 저장할 수 없습니다. Mac에 여유 공간이 있는지 확인하세요."
 }

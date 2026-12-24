@@ -10,21 +10,38 @@ enum FileImporter {
 
     static let types: [UTType] = [.plainText, UTType(filenameExtension: "md") ?? .plainText, .rtf, .rtfd]
 
+    /// Larger files are linked instead of loaded: a note that size would make every edit slow.
+    static let maxBytes = 20_000_000
+
     static func read(_ url: URL) -> Content? {
         let ext = url.pathExtension.lowercased()
         let type = UTType(filenameExtension: ext)
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        if ext == "rtf" || ext == "rtfd" || type?.conforms(to: .rtf) == true {
-            if let attributed = try? NSAttributedString(url: url, options: [:], documentAttributes: nil) { return .rich(attributed) }
-            return nil
+        if let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize, size > maxBytes { return nil }
+        if ext == "rtfd" {
+            return (try? NSAttributedString(url: url, options: [.documentType: NSAttributedString.DocumentType.rtfd], documentAttributes: nil)).map(Content.rich)
+        }
+        if ext == "rtf" || type?.conforms(to: .rtf) == true {
+            guard let data = try? Data(contentsOf: url) else { return nil }
+            // Always as RTF. Left to guess, AppKit reads a web page named .rtf as HTML and loads what it links to.
+            if data.starts(with: Data("{\\rtf".utf8)),
+               let attributed = try? NSAttributedString(data: data, options: [.documentType: NSAttributedString.DocumentType.rtf],
+                                                        documentAttributes: nil) { return .rich(attributed) }
+            return .markdown(decode(data))
         }
         if ["md", "markdown", "mdown", "txt", "text"].contains(ext) || type?.conforms(to: .plainText) == true {
             guard let data = try? Data(contentsOf: url) else { return nil }
-            let text = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .utf16) ?? String(decoding: data, as: UTF8.self)
-            return .markdown(text)
+            return .markdown(decode(data))
         }
         return nil
+    }
+
+    /// UTF-16 only with its byte-order mark: almost any file of even length "is" UTF-16 otherwise,
+    /// and an older Western text file came out as Chinese characters.
+    private static func decode(_ data: Data) -> String {
+        if data.starts(with: [0xFF, 0xFE]) || data.starts(with: [0xFE, 0xFF]), let text = String(data: data, encoding: .utf16) { return text }
+        return String(data: data, encoding: .utf8) ?? String(data: data, encoding: .windowsCP1252) ?? String(decoding: data, as: UTF8.self)
     }
 }
 

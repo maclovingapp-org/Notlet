@@ -550,5 +550,6 @@
  "⌘Q quits apps. Choose another shortcut.": "⌘Q закрывае праграмы. Выберыце іншае спалучэнне.",
  "⌘Space opens Spotlight. Choose another shortcut.": "⌘Прабел адкрывае Spotlight. Выберыце іншае спалучэнне.",
  "⌘Tab switches apps. Choose another shortcut.": "⌘Tab пераключае праграмы. Выберыце іншае спалучэнне.",
- "⌥⌘Space opens a Finder search window. Choose another shortcut.": "⌥⌘Прабел адкрывае акно пошуку Finder. Выберыце іншае спалучэнне."
+ "⌥⌘Space opens a Finder search window. Choose another shortcut.": "⌥⌘Прабел адкрывае акно пошуку Finder. Выберыце іншае спалучэнне.",
+ "Notlet couldn’t save your changes. Check that your Mac has free space.": "Notlet не ўдалося захаваць вашы змены. Праверце, ці ёсць на Mac вольнае месца."
 }

@@ -55,7 +55,9 @@ final class EditorController: NSObject {
     func attributedContents(markdown: String, rtf: Data?, rich: Bool) -> NSAttributedString {
         if rich {
             if let rtf, !rtf.isEmpty {
-                return RichTextCodec.decode(rtf, style: textStyle, imageProvider: { [weak self] in self?.imageAttachment(id: $0) })
+                let text = RichTextCodec.decode(rtf, style: textStyle, imageProvider: { [weak self] in self?.imageAttachment(id: $0) })
+                // Damaged rich text decodes to nothing: use the Markdown copy instead of an empty note.
+                if text.length > 0 || markdown.isEmpty { return text }
             }
             return AttributedMarkdown.attributedString(fromMarkdown: markdown, style: textStyle,
                                                        imageProvider: { [weak self] in self?.imageAttachment(id: $0) })
@@ -141,6 +143,7 @@ final class EditorController: NSObject {
 
     private func markDirty(_ page: EditorPage) {
         page.isDirty = true
+        page.editGeneration += 1
         page.saveTask?.cancel()
         page.saveTask = Task { @MainActor [weak self, weak page] in
             try? await Task.sleep(for: .milliseconds(300))
@@ -168,22 +171,27 @@ final class EditorController: NSObject {
         let snapshot = SendableAttributedString(value: NSAttributedString(attributedString: storage))
         let rich = page.isRichText
         let generation = page.editGeneration
+        page.snapshotCount += 1
+        let number = page.snapshotCount
         let encoded = await Task.detached(priority: .userInitiated) { () -> (Data, String) in
             Self.encode(snapshot.value, rich: rich)
         }.value
-        commit(page, rtf: encoded.0, markdown: encoded.1, generation: generation)
+        guard number > page.storedSnapshot else { return }
+        commit(page, rtf: encoded.0, markdown: encoded.1, generation: generation, snapshot: number)
     }
 
     /// Synchronous save (dot switch, panel hide, app deactivate/terminate).
     func saveNow(_ page: EditorPage) {
         guard page.isDirty, let storage = page.textView.textStorage else { return }
         page.saveTask?.cancel()
+        page.snapshotCount += 1
         let encoded = Self.encode(NSAttributedString(attributedString: storage), rich: page.isRichText)
-        commit(page, rtf: encoded.0, markdown: encoded.1, generation: page.editGeneration)
+        commit(page, rtf: encoded.0, markdown: encoded.1, generation: page.editGeneration, snapshot: page.snapshotCount)
     }
 
     func flushAll() {
         for page in pages.values { saveNow(page) }
+        model?.store.save() // retries a write that failed earlier
     }
 
     nonisolated static func encode(_ text: NSAttributedString, rich: Bool) -> (Data, String) {
@@ -196,8 +204,15 @@ final class EditorController: NSObject {
         return (rtf, text.string)
     }
 
-    private func commit(_ page: EditorPage, rtf: Data, markdown: String, generation: Int) {
+    private func commit(_ page: EditorPage, rtf: Data, markdown: String, generation: Int, snapshot: Int) {
         guard let model, let dot = model.dotModel(page.dotID) else { return }
+        page.storedSnapshot = snapshot
+        // A version synced from another Mac may already be in the store, not yet shown here. Keep a
+        // copy of it before this save replaces it.
+        if let note = dot.note, note.deviceID != NoteStore.deviceID, note.updatedAt > page.baseUpdatedAt,
+           !note.plainText.isEmpty, note.plainText != page.lastSavedMarkdown, note.plainText != markdown {
+            model.recordConflict(dotID: page.dotID, local: markdown, remote: note.plainText, remoteRTF: note.rtfData, keptLocal: true)
+        }
         model.store.updateNote(of: dot, rtf: rtf, markdown: markdown)
         page.lastSavedMarkdown = markdown
         page.baseUpdatedAt = dot.note?.updatedAt ?? .now
@@ -327,6 +342,8 @@ final class EditorController: NSObject {
     /// Applies a remote (synced) version, or resolves a conflict with local edits.
     func reconcileRemote(dotID: UUID, note: Note) {
         guard let page = pages[dotID], let storage = page.textView.textStorage else { return }
+        // Nothing new in the store. This runs after every save, so skip converting the whole note.
+        if note.updatedAt == page.baseUpdatedAt, note.plainText == page.lastSavedMarkdown { return }
         let localMarkdown = page.isRichText ? AttributedMarkdown.markdown(from: storage) : storage.string
         let decision = ConflictPolicy.decide(
             base: .init(markdown: page.lastSavedMarkdown, updatedAt: page.baseUpdatedAt),
@@ -337,6 +354,7 @@ final class EditorController: NSObject {
         case .none:
             page.baseUpdatedAt = max(page.baseUpdatedAt, note.updatedAt)
         case .applyRemote:
+            page.dropPendingSnapshots()
             let selection = page.textView.selectedRange()
             page.setContents(attributedContents(markdown: note.plainText, rtf: note.rtfData, rich: page.isRichText))
             page.lastSavedMarkdown = note.plainText
@@ -352,6 +370,7 @@ final class EditorController: NSObject {
                 page.lastSavedMarkdown = note.plainText
                 markDirty(page)
             } else {
+                page.dropPendingSnapshots()
                 page.setContents(attributedContents(markdown: note.plainText, rtf: note.rtfData, rich: page.isRichText))
                 page.lastSavedMarkdown = note.plainText
                 page.baseUpdatedAt = note.updatedAt

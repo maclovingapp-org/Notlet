@@ -550,5 +550,6 @@
  "⌘Q quits apps. Choose another shortcut.": "⌘Q zamyka aplikacje. Wybierz inny skrót.",
  "⌘Space opens Spotlight. Choose another shortcut.": "⌘Spacja otwiera Spotlight. Wybierz inny skrót.",
  "⌘Tab switches apps. Choose another shortcut.": "⌘Tab przełącza aplikacje. Wybierz inny skrót.",
- "⌥⌘Space opens a Finder search window. Choose another shortcut.": "⌥⌘Spacja otwiera okno wyszukiwania Findera. Wybierz inny skrót."
+ "⌥⌘Space opens a Finder search window. Choose another shortcut.": "⌥⌘Spacja otwiera okno wyszukiwania Findera. Wybierz inny skrót.",
+ "Notlet couldn’t save your changes. Check that your Mac has free space.": "Notlet nie może zachować zmian. Sprawdź, czy na Macu jest wolne miejsce."
 }

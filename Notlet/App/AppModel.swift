@@ -60,7 +60,11 @@ final class AppModel {
 
     /// Loads (or seeds) the dots. Cheap: note text is decoded lazily when a dot is first shown.
     func start() {
-        reloadDots(store.prepare(defaultRichText: settings.defaultRichText))
+        store.onSaveFailure = { [weak self] in
+            self?.showToast(String(localized: "Notlet couldn’t save your changes. Check that your Mac has free space."),
+                            symbol: "exclamationmark.triangle", duration: 12)
+        }
+        reloadDots(store.prepare(defaultRichText: settings.defaultRichText, createMissingNotes: !persistence.isCloudKitMirroring))
         activeDotID = settings.activeDotID.flatMap { id in dots.contains { $0.id == id } ? id : nil } ?? dots.first?.id
         observeRemoteChanges()
         sync.start()
@@ -74,7 +78,11 @@ final class AppModel {
         Task { @MainActor [weak self] in
             try? await Task.sleep(for: .seconds(10))
             guard let self else { return }
-            self.store.collectGarbage(retentionDays: self.settings.backupRetentionDays)
+            let days = self.settings.backupRetentionDays
+            if self.store.hasGarbageCandidates(retentionDays: days) {
+                let inBackups = await BackupStore.shared.referencedAttachmentIDs()
+                self.store.collectGarbage(retentionDays: days, alsoReferenced: inBackups, keepUnlinked: self.persistence.isCloudKitMirroring)
+            }
             await Task.detached(priority: .background) { AttachmentStore.pruneFileCache() }.value
         }
     }
@@ -516,7 +524,7 @@ final class AppModel {
             let inUse = editor.pages.filter { $0.value.isDirty || !$0.value.textView.string.isEmpty }.keys
             store.removeDuplicateDefaultDots(protecting: Set(inUse))
         }
-        let models = store.normalize()
+        let models = store.normalize(createMissingNotes: !persistence.isCloudKitMirroring)
         for dot in models {
             if let note = dot.note { editor.reconcileRemote(dotID: dot.id, note: note) }
         }

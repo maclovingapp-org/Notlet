@@ -15,6 +15,10 @@ final class EditorPage: NSObject, NSTextViewDelegate {
     var isDirty = false
     /// Incremented on every edit; used to tell whether a save captured the latest text.
     var editGeneration = 0
+    /// Every snapshot taken for a save gets the next number. One that finishes encoding after a newer
+    /// one was stored is dropped, so old text never overwrites new text.
+    var snapshotCount = 0
+    var storedSnapshot = 0
     /// Markdown of the last version written to / read from the store.
     var lastSavedMarkdown = ""
     /// `Note.updatedAt` of the version the editor is based on (for conflict detection).
@@ -90,8 +94,19 @@ final class EditorPage: NSObject, NSTextViewDelegate {
             controller?.quickLook(attachmentID: id)
             return true
         }
-        NSWorkspace.shared.open(url)
+        switch LinkPolicy.action(for: url) {
+        case .open: NSWorkspace.shared.open(url)
+        case .reveal: NSWorkspace.shared.activateFileViewerSelecting([url])
+        case .ignore: NSSound.beep()
+        }
         return true
+    }
+
+    /// Call after the page's text was replaced by the store's version: saves still being encoded
+    /// hold the old text and must not be stored.
+    func dropPendingSnapshots() {
+        snapshotCount += 1
+        storedSnapshot = snapshotCount
     }
 
 }

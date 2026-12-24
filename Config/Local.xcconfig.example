@@ -3,7 +3,7 @@
 // Your Team ID is in Xcode ▸ Settings ▸ Accounts (or `security find-identity -v -p codesigning`
 // shows the certificate; the team ID is on developer.apple.com ▸ Membership).
 
-DEVELOPMENT_TEAM = YOURTEAMID
+DEVELOPMENT_TEAM =
 
 // Release builds always include iCloud sync. Debug builds leave it off unless you uncomment this line
 // (needs a paid Apple Developer Program team; see README ▸ iCloud sync).

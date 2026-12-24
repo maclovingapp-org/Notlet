@@ -41,10 +41,11 @@ enum ImageEncoder {
     /// re-encodes anything else (TIFF, huge files).
     static func normalize(_ data: Data) -> Encoded? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
-              let typeID = CGImageSourceGetType(source) as String?, let type = UTType(typeID) else { return nil }
-        if [UTType.png, .jpeg, .heic].contains(type), data.count <= maxBytes,
-           let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
-           let w = props[kCGImagePropertyPixelWidth] as? CGFloat, let h = props[kCGImagePropertyPixelHeight] as? CGFloat {
+              let typeID = CGImageSourceGetType(source) as String?, let type = UTType(typeID),
+              let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let w = props[kCGImagePropertyPixelWidth] as? CGFloat, let h = props[kCGImagePropertyPixelHeight] as? CGFloat,
+              w * h <= AttachmentStore.maxPixels else { return nil }
+        if [UTType.png, .jpeg, .heic].contains(type), data.count <= maxBytes {
             return Encoded(data: data, type: type, pixelSize: CGSize(width: w, height: h))
         }
         guard let cg = CGImageSourceCreateImageAtIndex(source, 0, nil) else { return nil }

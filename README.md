@@ -55,7 +55,7 @@ Use it to:
 2. Open the disk image and drag Notlet to Applications.
 3. Open it. Notlet checks macloving.app for updates and installs them when you agree.
 
-The download is signed and notarized by Apple. It's free and needs no account.
+The download is signed and notarized by Apple. It's free, with no Macloving account.
 
 ## Requirements
 
@@ -111,7 +111,7 @@ Pick the **Notlet** scheme, choose your own team under Signing & Capabilities, a
 
 ## More free Mac apps from Macloving
 
-- [Capture Trio](https://macloving.app/apps/capture): Screenshots, annotations and screen recordings that stay on your Mac.
+- [Capture Duo](https://macloving.app/apps/captureduo): Record your screen and yourself, then edit or share it.
 - [ChatBase](https://macloving.app/apps/chatbase): Messenger and Instagram messages in one Mac window.
 - [ClipboardPop](https://github.com/maclovingapp-org/ClipboardPop): A fast, private clipboard history in your menu bar.
 - [Laterly](https://github.com/maclovingapp-org/Laterly): Save links to read later, and keep a clean copy of every article on your Mac.

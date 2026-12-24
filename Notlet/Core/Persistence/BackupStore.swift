@@ -138,6 +138,11 @@ actor BackupStore {
         return out.sorted { $0.date > $1.date }
     }
 
+    /// Images used by any backup on disk.
+    func referencedAttachmentIDs() -> Set<UUID> {
+        Set(list().flatMap { NoteStore.attachmentIDs(inMarkdown: contents(of: $0).markdown) })
+    }
+
     func dotName(for dotID: UUID) -> String? {
         let url = Self.rootURL.appendingPathComponent(dotID.uuidString).appendingPathComponent("info.json")
         guard let data = try? Data(contentsOf: url),

@@ -366,7 +366,7 @@
 			mainGroup = FFFACB3370555161D6B63298;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				99FB8315595A37DC86DF7D2C /* XCRemoteSwiftPackageReference "MaclovingKit" */,
+				4E918EB4049FFC7C76CC1467 /* XCRemoteSwiftPackageReference "MaclovingKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 7763650BAF44A24DE2CB94B1 /* Products */;
@@ -869,7 +869,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		99FB8315595A37DC86DF7D2C /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
+		4E918EB4049FFC7C76CC1467 /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
 			requirement = {
@@ -882,7 +882,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		E240AACDE4447A1F8680DFEA /* MaclovingKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 99FB8315595A37DC86DF7D2C /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			package = 4E918EB4049FFC7C76CC1467 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingKit;
 		};
 /* End XCSwiftPackageProductDependency section */

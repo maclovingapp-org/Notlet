@@ -550,5 +550,6 @@
  "⌘Q quits apps. Choose another shortcut.": "⌘Q beendet Apps. Wähle einen anderen Tastaturkurzbefehl.",
  "⌘Space opens Spotlight. Choose another shortcut.": "⌘Leertaste öffnet Spotlight. Wähle einen anderen Tastaturkurzbefehl.",
  "⌘Tab switches apps. Choose another shortcut.": "⌘Tab wechselt zwischen Apps. Wähle einen anderen Tastaturkurzbefehl.",
- "⌥⌘Space opens a Finder search window. Choose another shortcut.": "⌥⌘Leertaste öffnet ein Finder-Suchfenster. Wähle einen anderen Tastaturkurzbefehl."
+ "⌥⌘Space opens a Finder search window. Choose another shortcut.": "⌥⌘Leertaste öffnet ein Finder-Suchfenster. Wähle einen anderen Tastaturkurzbefehl.",
+ "Notlet couldn’t save your changes. Check that your Mac has free space.": "Notlet konnte deine Änderungen nicht sichern. Prüfe, ob auf deinem Mac genug Speicherplatz frei ist."
 }

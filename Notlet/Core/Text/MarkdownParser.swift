@@ -65,8 +65,16 @@ enum MarkdownParser {
             let rest = body.dropFirst(hashes)
             if hashes <= 6, rest.isEmpty || rest.hasPrefix(" ") {
                 var content = String(rest.drop(while: { $0 == " " }))
-                // Optional closing sequence.
-                if let range = content.range(of: #"\s+#+\s*$"#, options: .regularExpression) { content.removeSubrange(range) }
+                // Optional closing sequence: spaces, then #s.
+                var trimmed = content[...]
+                while trimmed.last?.isWhitespace == true { trimmed.removeLast() }
+                if trimmed.last == "#" {
+                    while trimmed.last == "#" { trimmed.removeLast() }
+                    if trimmed.last?.isWhitespace == true {
+                        while trimmed.last?.isWhitespace == true { trimmed.removeLast() }
+                        content = String(trimmed)
+                    }
+                }
                 return MDBlock(kind: .heading(min(hashes, 3)), spans: parseInline(content))
             }
         }
@@ -168,8 +176,24 @@ private struct Delimiter {
 
 private struct InlineParser {
     let chars: [Character]
+    /// Steps left for searches that find nothing (an unclosed bracket, tag or backtick is looked for
+    /// up to the end of the line). When it runs out, the rest of the line's markup stays as typed, so
+    /// one pathological line can't hang the app.
+    private var budget: Int
+    private var depth = 0
+    /// Links and tags inside each other are parsed recursively.
+    private static let maxDepth = 40
 
-    init(chars: [Character]) { self.chars = chars }
+    init(chars: [Character]) {
+        self.chars = chars
+        budget = 20_000 + chars.count * 64
+    }
+
+    private mutating func parseNested(_ range: Range<Int>) -> [InlineNode] {
+        depth += 1
+        defer { depth -= 1 }
+        return parse(range)
+    }
 
     private static let tagStyles: [(String, InlineStyle)] = [
         ("u", .underline), ("b", .bold), ("strong", .bold), ("i", .italic), ("em", .italic),
@@ -213,8 +237,7 @@ private struct InlineParser {
             case "<":
                 if let (inner, style, next) = matchTag(at: i, end: end) {
                     flush()
-                    var sub = InlineParser(chars: chars)
-                    for var node in sub.parse(inner) { node.style.insert(style); nodes.append(node) }
+                    for var node in parseNested(inner) { node.style.insert(style); nodes.append(node) }
                     i = next
                 } else if let (url, next) = matchAutolink(at: i, end: end) {
                     flush()
@@ -235,8 +258,7 @@ private struct InlineParser {
             case "[":
                 if let (textRange, dest, next) = matchLink(at: i, end: end) {
                     flush()
-                    var sub = InlineParser(chars: chars)
-                    for var node in sub.parse(textRange) {
+                    for var node in parseNested(textRange) {
                         if node.link == nil { node.link = dest }
                         nodes.append(node)
                     }
@@ -272,9 +294,9 @@ private struct InlineParser {
         return nodes
     }
 
-    private func processEmphasis(_ nodes: inout [InlineNode], _ delims: inout [Delimiter]) {
+    private mutating func processEmphasis(_ nodes: inout [InlineNode], _ delims: inout [Delimiter]) {
         var ci = 0
-        while ci < delims.count {
+        while ci < delims.count, budget > 0 {
             let closer = delims[ci]
             guard closer.canClose, closer.count > 0, closer.active else { ci += 1; continue }
             var found: Int?
@@ -289,6 +311,7 @@ private struct InlineParser {
                 }
                 oi -= 1
             }
+            budget -= ci - max(oi, 0)
             guard let opener = found else {
                 if !closer.canOpen { delims[ci].active = false }
                 ci += 1
@@ -305,6 +328,7 @@ private struct InlineParser {
             }
             let from = delims[opener].node + 1
             let to = closer.node
+            budget -= max(0, to - from)
             if from < to { for n in from..<to { nodes[n].style.insert(style) } }
             delims[opener].count -= use
             delims[ci].count -= use
@@ -324,7 +348,8 @@ private struct InlineParser {
         return n
     }
 
-    private func findBacktickRun(length: Int, from start: Int, end: Int) -> Int? {
+    private mutating func findBacktickRun(length: Int, from start: Int, end: Int) -> Int? {
+        guard budget > 0 else { return nil }
         var j = start
         while j < end {
             if chars[j] == "`" {
@@ -335,11 +360,13 @@ private struct InlineParser {
                 j += 1
             }
         }
+        budget -= end - start
         return nil
     }
 
     /// `<u>…</u>`-style tags (also b/strong/i/em/s/del/strike/code), with nesting of the same tag.
-    private func matchTag(at i: Int, end: Int) -> (Range<Int>, InlineStyle, Int)? {
+    private mutating func matchTag(at i: Int, end: Int) -> (Range<Int>, InlineStyle, Int)? {
+        guard budget > 0, depth < Self.maxDepth else { return nil }
         for (name, style) in Self.tagStyles {
             let open = Array("<\(name)>")
             guard hasPrefix(open, at: i, end: end) else { continue }
@@ -347,6 +374,7 @@ private struct InlineParser {
             var depth = 1
             var j = i + open.count
             while j < end {
+                if chars[j] != "<" { j += 1; continue }
                 if hasPrefix(open, at: j, end: end) { depth += 1; j += open.count; continue }
                 if hasPrefix(close, at: j, end: end) {
                     depth -= 1
@@ -356,6 +384,7 @@ private struct InlineParser {
                 }
                 j += 1
             }
+            budget -= end - i
             return nil
         }
         return nil
@@ -378,7 +407,11 @@ private struct InlineParser {
     }
 
     /// `[text](destination "optional title")` starting at the `[` at `i`.
-    private func matchLink(at i: Int, end: Int) -> (Range<Int>, String, Int)? {
+    private mutating func matchLink(at i: Int, end: Int) -> (Range<Int>, String, Int)? {
+        guard budget > 0, depth < Self.maxDepth else { return nil }
+        var reached = i
+        var matched = false
+        defer { if !matched { budget -= reached - i } }
         var depth = 0
         var j = i
         var closeBracket: Int?
@@ -397,6 +430,7 @@ private struct InlineParser {
             }
             j += 1
         }
+        reached = j
         guard let cb = closeBracket, cb + 1 < end, chars[cb + 1] == "(" else { return nil }
         var k = cb + 2
         while k < end, chars[k] == " " { k += 1 }
@@ -417,6 +451,7 @@ private struct InlineParser {
                 dest.append(c); k += 1
             }
         }
+        reached = k
         while k < end, chars[k] == " " { k += 1 }
         if k < end, chars[k] == "\"" || chars[k] == "'" {
             let q = chars[k]; k += 1
@@ -424,7 +459,9 @@ private struct InlineParser {
             k += 1
             while k < end, chars[k] == " " { k += 1 }
         }
+        reached = k
         guard k < end, chars[k] == ")" else { return nil }
+        matched = true
         return ((i + 1)..<cb, dest, k + 1)
     }
 }
